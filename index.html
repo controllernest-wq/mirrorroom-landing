@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MirrorRoom | AI Rehearsal Platform</title>
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --text: #F0EBE3;
+      --accent: #C49A3A;
+      --gray: #2A2A2A;
+      --light-gray: #777777;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Section padding */
+    section {
+      padding: 80px 0;
+    }
+    
+    @media (min-width: 768px) {
+      section { padding: 120px 0; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--bg);
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero */
+    header {
+      padding: 160px 0 100px;
+      border-bottom: 1px solid var(--gray);
+    }
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 20px;
+      color: var(--light-gray);
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 64px; }
+      .hero-sub { font-size: 24px; }
+    }
+
+    /* How it works */
+    .section-title {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 48px;
+      color: var(--accent);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    @media (min-width: 768px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step {
+      border: 1px solid var(--gray);
+      padding: 32px;
+    }
+    .step-num {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .step h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .step p {
+      color: var(--light-gray);
+    }
+
+    /* Scenarios */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 768px) {
+      .scenarios-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .scenario-col h3 {
+      font-size: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+      display: inline-block;
+    }
+    .scenario-item {
+      background-color: transparent;
+      border: 1px solid var(--gray);
+      padding: 20px;
+      margin-bottom: 16px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .scenario-item span {
+      display: block;
+      font-size: 14px;
+      color: var(--light-gray);
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    /* Debrief */
+    .debrief-block {
+      background-color: transparent;
+      border: 1px solid var(--accent);
+      padding: 40px;
+      max-width: 800px;
+    }
+    .debrief-header {
+      font-size: 14px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+    .debrief-content p {
+      font-size: 18px;
+      margin-bottom: 24px;
+    }
+    .debrief-content .highlight {
+      color: var(--accent);
+    }
+    .debrief-recommendation {
+      border-left: 2px solid var(--gray);
+      padding-left: 20px;
+      margin-top: 32px;
+      color: var(--light-gray);
+    }
+
+    /* Pricing */
+    .pricing {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      border: 1px solid var(--gray);
+      padding: 48px;
+    }
+    .price-amount {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .price-period {
+      color: var(--light-gray);
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+    .price-features {
+      list-style: none;
+      margin-bottom: 40px;
+    }
+    .price-features li {
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .price-features li::before {
+      content: "—";
+      color: var(--accent);
+      margin-right: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--gray);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--light-gray);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="container">
+      <h1>You have a conversation coming. Practice it first.</h1>
+      <p class="hero-sub">Rehearse the conversation before the room starts moving. Practice against pressure before the real person is sitting across from you.</p>
+      <a href="https://app-ecru-mu-29.vercel.app" class="btn">Start Rehearsing</a>
+    </div>
+  </header>
+
+  <!-- How It Works Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <h3>Pick the pressure</h3>
+          <p>Choose the conversation you need to walk into steady, clear, and hard to shake.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <h3>Face the counterpart</h3>
+          <p>We generate a realistic AI counterpart with the habits, pressure, and resistance you are likely to meet.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 3</span>
+          <h3>Rehearse and refine</h3>
+          <p>Run the conversation, get frame feedback, and tighten your language until it sounds like you mean it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenario Categories Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Scenario Categories</h2>
+      <div class="scenarios-grid">
+        
+        <div class="scenario-col">
+          <h3>Work</h3>
+          <div class="scenario-item">
+            The Defensive Boss
+            <span>Protects their authority by reframing your request as bad timing.</span>
+          </div>
+          <div class="scenario-item">
+            The Hostile Investor
+            <span>Uses skepticism to see whether your frame collapses under pressure.</span>
+          </div>
+          <div class="scenario-item">
+            The Brilliant Jerk
+            <span>Weaponizes status and challenges process.</span>
+          </div>
+        </div>
+
+        <div class="scenario-col">
+          <h3>Dating</h3>
+          <div class="scenario-item">
+            The Hot-and-Cold Romantic
+            <span>Creates intensity, then confusion. Resists accountability.</span>
+          </div>
+          <div class="scenario-item">
+            The Public Fighter
+            <span>Turns tension into performance when other people are around.</span>
+          </div>
+        </div>
+
+        <div class="scenario-col">
+          <h3>Family</h3>
+          <div class="scenario-item">
+            The Guilt Parent
+            <span>Turns boundaries into evidence of abandonment.</span>
+          </div>
+          <div class="scenario-item">
+            The Toxic Sibling
+            <span>Mixes familiarity with contempt. Knows your old buttons.</span>
+          </div>
+        </div>
+
+        <div class="scenario-col">
+          <h3>Boundaries</h3>
+          <div class="scenario-item">
+            The Tire-Kicker
+            <span>Consumes attention without real intent or commitment.</span>
+          </div>
+          <div class="scenario-item">
+            The Intrusive Landlord
+            <span>Treats access like a convenience rather than a right.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Debrief Preview Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Performance Feedback</h2>
+      <div class="debrief-block">
+        <div class="debrief-header">System Output</div>
+        <div class="debrief-content">
+          <p>That was a real rep. Here's where your frame held, where it slipped, and what to sharpen for the next round.</p>
+          <p>You held your frame when you said: <span class="highlight">"I am not asking for permission to enforce the standard."</span> That worked because you were clear without over-explaining, and the room had to respond to your point instead of your emotion.</p>
+          <div class="debrief-recommendation">
+            <strong>Recommendation:</strong> Next time, replace "I feel like I'm not being heard" with "My point hasn't been addressed." It keeps the same meaning, but it sounds cleaner, steadier, and harder to push off center.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Pricing</h2>
+      <div class="pricing">
+        <div class="price-amount">$30</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li>$0 Free Trial (7 Days)</li>
+          <li>Unlimited Scenario Rehearsals</li>
+          <li>Full Persona Library Access</li>
+          <li>Deep Performance Debriefs</li>
+        </ul>
+        <a href="https://app-ecru-mu-29.vercel.app" class="btn" style="width: 100%;">Start Free Trial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      MirrorRoom &copy; 2026. High-Stakes Communication Performance.
+    </div>
+  </footer>
+
+</body>
+</html>
